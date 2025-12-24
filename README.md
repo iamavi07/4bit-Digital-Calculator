@@ -1,94 +1,101 @@
-# 🧮 Digital Calculator using Verilog (ModelSim)
+# Digital Calculator using Verilog HDL (ModelSim)
 
-## 📌 Overview
-This project implements a **4-bit Digital Calculator** using **Verilog HDL**, designed with a **structural (gate-level dominant) approach**.  
-The calculator performs basic arithmetic operations and is simulated and verified using **ModelSim**.
+## Overview
+This project presents the design and simulation of a **4-bit digital calculator** implemented using **Verilog HDL**.  
+The calculator supports basic arithmetic operations: addition, subtraction, multiplication, and division; and is verified through simulation using **ModelSim**.
 
-The objective of this project is to understand **digital arithmetic circuits**, **hierarchical design**, and **VLSI frontend modeling concepts** by building the system from basic logic blocks.
-
----
-
-## 🎯 Objectives
-- Design a 4-bit calculator using Verilog HDL
-- Implement arithmetic operations using digital logic concepts
-- Emphasize **structural modeling** over behavioral shortcuts
-- Verify correctness using ModelSim waveform simulation
-- Follow proper project organization suitable for GitHub and academic submission
+The primary focus of this project is to understand how arithmetic operations are realized at the **digital logic and register-transfer level**, with emphasis on **structural and hierarchical design**, as commonly followed in **VLSI frontend development**.
 
 ---
 
-## 🔧 Features
-- 4-bit binary input operands
-- Supported operations:
-  - Addition (ADD)
-  - Subtraction (SUB)
-  - Multiplication (MUL)
-  - Division (DIV)
-- Modular and hierarchical design
-- Structural implementation of:
-  - Half Adder
-  - Full Adder
-  - Ripple Carry Adder
-- Simulation-based verification using ModelSim
+## Project Objectives
+- Design a functional 4-bit digital calculator using Verilog
+- Implement arithmetic operations using fundamental digital logic principles
+- Practice hierarchical and modular design methodology
+- Gain hands-on experience with ModelSim simulation and waveform analysis
+- Maintain a clean project structure suitable for academic submission and version control
 
 ---
 
-## 🏗️ Architecture Description
+## Supported Operations
+The calculator operates on two 4-bit binary inputs and supports the following operations:
 
-The calculator is designed using multiple interconnected modules:
+- **Addition (ADD)**  
+- **Subtraction (SUB)**  
+- **Multiplication (MUL)**  
+- **Division (DIV)**  
+
+An operation select signal is used to choose the required arithmetic function.
+
+---
+
+## Design Approach and Architecture
+
+The calculator is implemented using a modular architecture, where each arithmetic function is designed as an independent module and integrated at the top level.
+
+### Key Design Blocks
 
 - **Adder**  
-  Implemented using a 4-bit ripple carry adder built from half adders and full adders.
+  A 4-bit ripple carry adder constructed using half adders and full adders. This block demonstrates structural modeling and carry propagation.
 
 - **Subtractor**  
-  Implemented using the **two’s complement method**, reusing the adder hardware.
+  Implemented using the **two’s complement method**, allowing subtraction to be performed using the same adder hardware.
 
 - **Multiplier**  
-  Implemented using **partial product generation** and shift-add logic.  
-  Produces an 8-bit result for 4-bit inputs.
+  Designed using **partial product generation** and shift-add logic. For 4-bit operands, the multiplier produces an 8-bit output.
 
 - **Divider**  
-  Implemented behaviorally for simplicity (suitable for Level-1 design).
+  Implemented behaviorally for simplicity. This approach is suitable for a Level-1 design and helps focus on overall system integration.
 
-- **Output Selector (MUX)**  
-  A control signal selects the required operation output.
+- **Output Selection Logic**  
+  A multiplexer selects the appropriate output based on the control signal.
 
-All modules operate in parallel, and the final output is selected using multiplexer logic.
+All arithmetic modules operate in parallel, and the final result is selected through control logic.
+
+---
+## Project Directory Overview
+
+- **src/**  
+  Contains all Verilog design modules, including the half adder, full adder, ripple carry adder, subtractor, multiplier, divider, and the top-level calculator module.
+
+- **tb/**  
+  Contains the Verilog testbench used to verify the functional correctness of the calculator.
+
+- **simulation/**  
+  Contains simulation artifacts such as the ModelSim waveform screenshot used for verification.
+---
+
+## Example Test Case
+
+For input values:
+- **A = 8**
+- **B = 2**
+
+The observed outputs are:
+
+| Operation | Result |
+|---------|--------|
+| ADD | 10 |
+| SUB | 6 |
+| MUL | 16 |
+| DIV | 4 |
 
 ---
 
-## 📂 Project Structure
+## Tools and Technologies
+- **Verilog HDL**
+- **ModelSim (Intel / QuestaSim)**
+- Digital Logic Design concepts
 
-Digital-Calculator-Verilog/
-├── src/                # Verilog design modules
-│   ├── half_adder.v        # Basic half adder
-│   ├── full_adder.v        # Full adder using half adders
-│   ├── ripple_adder_4bit.v # 4-bit ripple carry adder
-│   ├── subtractor_4bit.v   # 4-bit subtractor (2’s complement)
-│   ├── multiplier_4bit.v   # 4-bit multiplier
-│   ├── divider_4bit.v      # 4-bit divider
-│   └── calculator_top.v    # Top-level calculator module
-│
-├── tb/
-│   └── calculator_tb.v     # Testbench
-│
-├── simulation/
-│   └── waveform.png        # Simulation waveform
+---
 
-## Sample Output
+## Notes
+- Structural modeling is emphasized for adders and subtractors to reflect hardware-level design.
+- Division is implemented behaviorally to limit design complexity.
+- The design can be extended to higher bit-widths with minimal modifications.
 
-For inputs A = 8 and B = 2:
-
-- ADD → 10
-- SUB → 6
-- MUL → 16
-- DIV → 4
-
-
-## Tools Used
-- Verilog HDL
-- ModelSim
+---
 
 ## Author
-Avinash Tanti
+**Avinash Tanti**
 
